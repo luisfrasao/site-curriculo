@@ -1,98 +1,974 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-    <meta charset="utf-8">
-    <meta name="description" content="Currículo de Luis Miguel Frasão, estudante de Engenharia de Software da UEPA em busca de estágio.">
-    <title>Currículo - Luis Miguel Frasão</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio Acadêmico e Currículo de Luis Miguel Frasão, estudante de Engenharia de Software da UEPA.">
+    <title>Portfólio Acadêmico — Luis Miguel Frasão</title>
+
+    <!-- Fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Estilos personalizados para transições de abas, temas e validação JS -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        /* Animação suave ao alternar entre abas */
+        .aba-conteudo {
+            animation: surgirSuave 0.25s ease-out;
+        }
+
+        @keyframes surgirSuave {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Estilo de erro para validação em JavaScript (Exercício 5) */
+        .campo-erro {
+            border-color: red !important;
+            border-width: 2px !important;
+        }
+
+        .mensagem-erro {
+            color: red;
+            font-size: 0.875rem;
+            margin-top: 0.35rem;
+            font-weight: 500;
+        }
+
+        /* Adaptações para o modo escuro (acionado pelo botão do Exercício 3) */
+        body.tema-escuro {
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+
+        body.tema-escuro .cartao {
+            background-color: #1e293b;
+            border-color: #334155;
+            color: #f1f5f9;
+        }
+
+        body.tema-escuro .sub-cartao {
+            background-color: #0f172a;
+            border-color: #334155;
+            color: #f1f5f9;
+        }
+
+        body.tema-escuro .texto-secundario {
+            color: #cbd5e1;
+        }
+
+        body.tema-escuro .barra-topo {
+            background-color: rgba(15, 23, 42, 0.92);
+            border-color: #334155;
+        }
+
+        body.tema-escuro .campo-input {
+            background-color: #0f172a;
+            border-color: #475569;
+            color: #f8fafc;
+        }
+
+        body.tema-escuro .tabela-cabecalho {
+            background-color: #334155;
+            color: #f8fafc;
+        }
+
+        body.tema-escuro .tabela-linha:hover {
+            background-color: #293548;
+        }
+    </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <header>
-        <nav>
-            <ul>
-                <li><a href="#competencias">Competências</a></li>
-                <li><a href="#formacao">Formação Acadêmica</a></li>
-                <li><a href="#experiencia">Experiência Profissional</a></li>
-                <li><a href="#contato">Contato</a></li>
-            </ul>
-        </nav>
+    <!-- ===================================================================== -->
+    <!-- BARRA DE NAVEGAÇÃO SUPERIOR COM SISTEMA DE ABAS (TABS)                -->
+    <!-- ===================================================================== -->
+    <nav class="barra-topo sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between py-3 gap-3">
+                <!-- Identidade / Marca -->
+                <button
+                    type="button"
+                    onclick="abrirAba('inicio')"
+                    class="flex items-center gap-2.5 font-bold text-lg text-indigo-600 focus:outline-none"
+                >
+                    <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-sm font-extrabold shadow">LM</span>
+                    <span>Luis Miguel Frasão</span>
+                </button>
 
-        <figure>
-            <img src="foto1.png" alt="Foto de Luis Miguel Frasão" width="200" height="200">
-            <figcaption>Luis Miguel Frasão</figcaption>
-        </figure>
+                <!-- Botões das Abas Principais -->
+                <div class="flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Navegação por semestres">
+                    <button
+                        id="tab-btn-inicio"
+                        type="button"
+                        role="tab"
+                        aria-selected="true"
+                        onclick="abrirAba('inicio')"
+                        class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer bg-indigo-600 text-white shadow-sm"
+                    >
+                        Início
+                    </button>
 
-        <h1>Luis Miguel Frasão</h1>
-        <p>Estudante de Engenharia de Software em busca de uma oportunidade de estágio na área, com o objetivo de aplicar os conhecimentos adquiridos durante a graduação, desenvolver habilidades técnicas e profissionais e contribuir com dedicação, responsabilidade e vontade de aprender para o crescimento da organização.</p>
-    </header>
+                    <button
+                        id="tab-btn-semestre1"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        onclick="abrirAba('semestre1')"
+                        class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100"
+                    >
+                        1º Semestre
+                    </button>
 
-    <main>
+                    <button
+                        id="tab-btn-proximo"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        onclick="abrirAba('proximo')"
+                        class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100"
+                    >
+                        Próximo Semestre
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
 
-        <section id="competencias">
-            <h2><img src="competencias.png" alt=" competências" width="30" height="30"> Competências</h2>
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
 
-            <h3>Conhecimentos técnicos</h3>
-            <ul>
-                <li>Lógica de programação</li>
-                <li>Algoritmos e estruturas de dados (nível básico)</li>
-                <li>Programação estruturada (nível básico)</li>
-                <li>Pacote Office: Word, Excel e PowerPoint (nível intermediário)</li>
-            </ul>
+        <!-- ================================================================= -->
+        <!-- ABA 1: INÍCIO (ATIVA AO ABRIR O SITE)                             -->
+        <!-- ================================================================= -->
+        <section id="aba-inicio" class="aba-conteudo space-y-8">
+            <!-- Cabeçalho de Boas-Vindas -->
+            <div class="cartao bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="flex-shrink-0 text-center">
+                        <img
+                            src="foto1.png"
+                            alt="Foto de Luis Miguel Frasão"
+                            onerror="this.onerror=null; this.src='https://placehold.co/200x200/4f46e5/ffffff?text=LMF';"
+                            class="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl object-cover border-4 border-indigo-100 shadow-md mx-auto"
+                        >
+                    </div>
+                    <div class="text-center md:text-left">
+                        <span class="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-indigo-100 text-indigo-700 mb-3">
+                            Portfólio Acadêmico — UEPA
+                        </span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                            Bem-vindo ao Portfólio de Luis Miguel Frasão
+                        </h1>
+                        <p class="texto-secundario text-slate-600 text-base sm:text-lg leading-relaxed max-w-3xl">
+                            Estudante de <strong>Engenharia de Software</strong> na <strong>Universidade do Estado do Pará (UEPA)</strong>,
+                            com previsão de conclusão em <strong>dezembro de 2028</strong>. Escolha abaixo o semestre para explorar os
+                            trabalhos, exercícios de JavaScript e o currículo completo.
+                        </p>
+                    </div>
+                </div>
+            </div>
 
-            <h3>Competências pessoais</h3>
-            <ul>
-                <li>Organização</li>
-                <li>Comunicação interpessoal</li>
-                <li>Trabalho em equipe</li>
-                <li>Proatividade</li>
-                <li>Facilidade de aprendizado</li>
-                <li>Responsabilidade</li>
-            </ul>
+            <!-- Dois Cards Principais Interativos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1: 1º Semestre -->
+                <div
+                    onclick="abrirAba('semestre1')"
+                    class="cartao group cursor-pointer bg-white border border-slate-200 hover:border-indigo-400 rounded-3xl p-7 shadow-sm hover:shadow-md transition flex flex-col justify-between"
+                >
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <span class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-extrabold text-lg">
+                                1º
+                            </span>
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800">
+                                Disponível
+                            </span>
+                        </div>
+                        <h2 class="text-2xl font-bold mb-2 group-hover:text-indigo-600 transition">1º Semestre</h2>
+                        <p class="texto-secundario text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                            Reúne todos os trabalhos enviados até agora: os <strong>Exercícios de JavaScript (do 1 ao 5)</strong>
+                            em ordem sequencial e o <strong>Currículo HTML5 completo</strong> (competências, formação, cursos e contato).
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="event.stopPropagation(); abrirAba('semestre1')"
+                        class="w-full sm:w-auto px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition active:scale-95"
+                    >
+                        Acessar 1º Semestre →
+                    </button>
+                </div>
+
+                <!-- Card 2: Próximo Semestre -->
+                <div
+                    onclick="abrirAba('proximo')"
+                    class="cartao group cursor-pointer bg-white border border-slate-200 hover:border-amber-400 rounded-3xl p-7 shadow-sm hover:shadow-md transition flex flex-col justify-between"
+                >
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <span class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-lg">
+                                2º+
+                            </span>
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">
+                                Ainda não iniciado
+                            </span>
+                        </div>
+                        <h2 class="text-2xl font-bold mb-2 group-hover:text-amber-600 transition">Próximo Semestre</h2>
+                        <p class="texto-secundario text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                            Espaço reservado para os novos exercícios, atividades práticas e projetos que serão desenvolvidos
+                            no próximo semestre da graduação em Engenharia de Software.
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="event.stopPropagation(); abrirAba('proximo')"
+                        class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm shadow-sm transition active:scale-95"
+                    >
+                        Acessar Próximo Semestre →
+                    </button>
+                </div>
+            </div>
         </section>
 
-        <section id="formacao">
-            <h2><img src="formacao.png" alt="formação acadêmica" width="30" height="30"> Formação Acadêmica</h2>
+        <!-- ================================================================= -->
+        <!-- ABA 2: 1º SEMESTRE (EXERCÍCIOS 1 A 5 + CURRÍCULO & PORTFÓLIO)     -->
+        <!-- ================================================================= -->
+        <section id="aba-semestre1" class="aba-conteudo hidden space-y-10">
 
-            <h3>Engenharia de Software</h3>
-            <p>
-                <a href="https://www.uepa.br" target="_blank">Universidade do Estado do Pará (UEPA)</a><br>
-                2º semestre em andamento - previsão de conclusão: dezembro de 2028
-            </p>
+            <!-- Sub-navegação interna rápida -->
+            <div class="cartao bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-bold">Trabalhos do 1º Semestre</h2>
+                    <p class="texto-secundario text-xs text-slate-500">Navegue rapidamente entre os exercícios de JavaScript e o currículo completo.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <a href="#secao-exercicios-js" class="px-4 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-semibold text-sm transition">
+                        Exercícios JS (1 a 5)
+                    </a>
+                    <a href="#secao-curriculo" class="px-4 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold text-sm transition">
+                        Currículo & Portfólio
+                    </a>
+                </div>
+            </div>
 
-            <h3>Cursos complementares</h3>
-            <ul>
-                <li>Lei Geral de Proteção de Dados (LGPD) - <a href="https://www.ev.org.br" target="_blank">Bradesco</a></li>
-                <li>Lei Geral de Proteção de Dados (LGPD) - <a href="https://www.enap.gov.br" target="_blank">ENAP</a></li>
-                <li>Foundations of Cybersecurity - <a href="https://www.coursera.org" target="_blank">Google</a></li>
-                <li>Manage Security Risks - <a href="https://www.coursera.org" target="_blank">Google</a></li>
-                <li>Connect and Protect: Networks and Network Security - <a href="https://www.coursera.org" target="_blank">Google</a></li>
-            </ul>
+            <!-- ============================================================= -->
+            <!-- SEÇÃO 1: EXERCÍCIOS DE JAVASCRIPT (EXATAMENTE DO 1 AO 5)      -->
+            <!-- ============================================================= -->
+            <div id="secao-exercicios-js" class="space-y-6 scroll-mt-24">
+                <div class="border-l-4 border-indigo-600 pl-4">
+                    <h2 class="text-2xl font-extrabold">Exercícios de JavaScript (1 ao 5)</h2>
+                    <p class="texto-secundario text-sm text-slate-600">Atividades práticas ordenadas sequencialmente do Exercício 1 ao Exercício 5.</p>
+                </div>
+
+                <!-- EXERCÍCIO 1 -->
+                <article class="cartao bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <span class="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-sky-100 text-sky-800 mb-3">
+                        Exercício 1
+                    </span>
+                    <h3 class="text-xl font-bold mb-2">Soma de Dois Números</h3>
+                    <p class="texto-secundario text-sm text-slate-600 mb-5">
+                        Executa uma função em JavaScript que utiliza <code>window.prompt()</code> para receber dois números do usuário,
+                        converte ambos de string para inteiro com <code>parseInt()</code> e exibe o resultado usando <code>window.alert()</code>.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <button
+                            id="btn-exercicio-1"
+                            type="button"
+                            class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm shadow-sm transition active:scale-95"
+                        >
+                            Executar Exercício 1 (Somar 2 números)
+                        </button>
+                        <div id="resultado-ex1" class="hidden px-4 py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-sm font-medium"></div>
+                    </div>
+                </article>
+
+                <!-- EXERCÍCIO 2 -->
+                <article class="cartao bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <span class="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-purple-100 text-purple-800 mb-3">
+                        Exercício 2
+                    </span>
+                    <h3 class="text-xl font-bold mb-2">Soma de Vários Números com Array</h3>
+                    <p class="texto-secundario text-sm text-slate-600 mb-5">
+                        Recebe vários números via <code>window.prompt()</code>, armazena todos os valores em um <code>Array</code>,
+                        encerra a leitura quando o usuário digita a letra <strong>'s'</strong> (ou cancela) e exibe a soma total com <code>window.alert()</code>.
+                    </p>
+                    <div class="space-y-3">
+                        <button
+                            id="btn-exercicio-2"
+                            type="button"
+                            class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm shadow-sm transition active:scale-95"
+                        >
+                            Executar Exercício 2 (Somar vários números)
+                        </button>
+                        <div id="resultado-ex2" class="hidden p-4 rounded-xl bg-purple-50 border border-purple-200 text-purple-900 text-sm"></div>
+                    </div>
+                </article>
+
+                <!-- EXERCÍCIO 3 -->
+                <article class="cartao bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-indigo-100 text-indigo-800">
+                            Exercício 3
+                        </span>
+                        <span id="badge-tema-atual" class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-700">
+                            Fundo atual: Claro Padrão
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Manipulação de DOM (Título e Cor de Fundo)</h3>
+                    <p class="texto-secundario text-sm text-slate-600 mb-5">
+                        Bloco interativo contendo um elemento <code>&lt;h1&gt;Meu título&lt;/h1&gt;</code> e os dois botões para alterar o título e a cor de fundo da página.
+                    </p>
+
+                    <div class="sub-cartao p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                        <h1 id="titulo-ex3" class="text-2xl sm:text-3xl font-extrabold tracking-tight">Meu título</h1>
+                        <div class="flex flex-wrap gap-3">
+                            <button
+                                id="btn-alterar-titulo"
+                                type="button"
+                                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition active:scale-95"
+                            >
+                                Altera título
+                            </button>
+                            <button
+                                id="btn-alterar-fundo"
+                                type="button"
+                                class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm shadow-sm transition active:scale-95"
+                            >
+                                Alterar cor do fundo
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- EXERCÍCIO 4 -->
+                <article class="cartao bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <span class="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-amber-100 text-amber-800 mb-3">
+                        Exercício 4
+                    </span>
+                    <h3 class="text-xl font-bold mb-2">Lista Dinâmica de Palavras-chave</h3>
+                    <p class="texto-secundario text-sm text-slate-600 mb-5">
+                        Informe uma palavra-chave no campo abaixo e clique para adicionar à lista. Cada palavra adicionada possui um botão <strong>X</strong> para remoção.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5 mb-5 max-w-xl">
+                        <input
+                            type="text"
+                            id="input-palavra-chave"
+                            placeholder="Digite uma palavra-chave..."
+                            class="campo-input flex-1 px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                        >
+                        <button
+                            id="btn-adicionar-palavra"
+                            type="button"
+                            class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow-sm transition whitespace-nowrap active:scale-95"
+                        >
+                            Adicionar palavra
+                        </button>
+                    </div>
+
+                    <ul id="lista-palavras-chave" class="space-y-2.5 max-w-xl">
+                        <!-- Itens adicionados dinamicamente pelo JavaScript -->
+                    </ul>
+                </article>
+
+                <!-- EXERCÍCIO 5 -->
+                <article class="cartao bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <span class="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-rose-100 text-rose-800 mb-3">
+                        Exercício 5
+                    </span>
+                    <h3 class="text-xl font-bold mb-2">Formulário de Login com Validação em JS</h3>
+                    <p class="texto-secundario text-sm text-slate-600 mb-5">
+                        Deixe algum campo em branco e clique em <strong>Entrar</strong> para testar a validação 100% em JavaScript (borda vermelha e mensagem abaixo do campo).
+                    </p>
+
+                    <form id="form-login" novalidate class="space-y-4 max-w-md">
+                        <div>
+                            <label for="login-email" class="block text-sm font-medium mb-1">E-mail:</label>
+                            <input
+                                type="email"
+                                id="login-email"
+                                name="email"
+                                placeholder="seu@email.com"
+                                class="campo-input w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                            >
+                            <p id="erro-login-email" class="mensagem-erro hidden"></p>
+                        </div>
+
+                        <div>
+                            <label for="login-senha" class="block text-sm font-medium mb-1">Senha:</label>
+                            <input
+                                type="password"
+                                id="login-senha"
+                                name="senha"
+                                placeholder="Digite sua senha"
+                                class="campo-input w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                            >
+                            <p id="erro-login-senha" class="mensagem-erro hidden"></p>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-sm transition active:scale-95"
+                        >
+                            Entrar
+                        </button>
+
+                        <div id="sucesso-login" class="hidden p-3 rounded-xl bg-emerald-100 text-emerald-800 text-sm font-medium"></div>
+                    </form>
+                </article>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- SEÇÃO 2: CURRÍCULO & PORTFÓLIO COMPLETO                       -->
+            <!-- ============================================================= -->
+            <div id="secao-curriculo" class="space-y-6 pt-4 scroll-mt-24">
+                <div class="border-l-4 border-emerald-600 pl-4">
+                    <h2 class="text-2xl font-extrabold">Currículo & Portfólio</h2>
+                    <p class="texto-secundario text-sm text-slate-600">Conteúdo consolidado dos arquivos <code>index.html</code>, <code>experiencia.html</code> e <code>contato.html</code>.</p>
+                </div>
+
+                <!-- Apresentação Pessoal -->
+                <div class="cartao bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                        <img
+                            src="foto1.png"
+                            alt="Foto de Luis Miguel Frasão"
+                            onerror="this.onerror=null; this.src='https://placehold.co/160x160/4f46e5/ffffff?text=LMF';"
+                            class="w-28 h-28 rounded-2xl object-cover border-4 border-emerald-100 shadow-sm flex-shrink-0"
+                        >
+                        <div class="text-center sm:text-left">
+                            <h3 class="text-2xl font-bold mb-2">Luis Miguel Frasão</h3>
+                            <p class="texto-secundario text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Estudante de Engenharia de Software em busca de uma oportunidade de estágio na área (turno da manhã),
+                                com o objetivo de aplicar os conhecimentos adquiridos durante a graduação, desenvolver habilidades técnicas
+                                e profissionais e contribuir com dedicação, responsabilidade e vontade de aprender para o crescimento da organização.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competências -->
+                <div class="cartao bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <h3 class="text-xl font-bold mb-5">Competências</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="sub-cartao p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                            <h4 class="font-bold text-base mb-3 text-indigo-600">Conhecimentos Técnicos</h4>
+                            <ul class="space-y-2 text-sm list-disc list-inside">
+                                <li>Lógica de programação</li>
+                                <li>Algoritmos e estruturas de dados (nível básico)</li>
+                                <li>Programação estruturada (nível básico)</li>
+                                <li>Pacote Office: Word, Excel e PowerPoint (nível intermediário)</li>
+                            </ul>
+                        </div>
+                        <div class="sub-cartao p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                            <h4 class="font-bold text-base mb-3 text-emerald-600">Competências Pessoais</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-semibold">Organização</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-semibold">Comunicação interpessoal</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-semibold">Trabalho em equipe</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-semibold">Proatividade</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-semibold">Facilidade de aprendizado</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-semibold">Responsabilidade</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formação Acadêmica e Cursos Complementares -->
+                <div class="cartao bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <h3 class="text-xl font-bold mb-2">Formação Acadêmica & Cursos Complementares</h3>
+                    <p class="texto-secundario text-sm text-slate-600 mb-5">
+                        <strong>Experiência Profissional:</strong> Ainda não possuo experiência profissional formal na área e busco uma oportunidade de estágio para aplicar o que aprendo na graduação e nos cursos complementares.
+                    </p>
+
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead class="tabela-cabecalho bg-slate-100 text-slate-700 uppercase text-xs font-bold">
+                                <tr>
+                                    <th class="py-3.5 px-4">Atividade</th>
+                                    <th class="py-3.5 px-4">Instituição</th>
+                                    <th class="py-3.5 px-4">Situação</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr class="tabela-linha hover:bg-slate-50 transition">
+                                    <td class="py-3.5 px-4 font-semibold">Engenharia de Software</td>
+                                    <td class="py-3.5 px-4">
+                                        <a href="https://www.uepa.br" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">
+                                            Universidade do Estado do Pará (UEPA)
+                                        </a>
+                                    </td>
+                                    <td class="py-3.5 px-4">2º semestre em andamento (previsão: dezembro de 2028)</td>
+                                </tr>
+                                <tr class="tabela-linha hover:bg-slate-50 transition">
+                                    <td class="py-3.5 px-4 font-medium">Lei Geral de Proteção de Dados (LGPD)</td>
+                                    <td class="py-3.5 px-4">
+                                        <a href="https://www.ev.org.br" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">Bradesco</a>
+                                    </td>
+                                    <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Concluído</span></td>
+                                </tr>
+                                <tr class="tabela-linha hover:bg-slate-50 transition">
+                                    <td class="py-3.5 px-4 font-medium">Lei Geral de Proteção de Dados (LGPD)</td>
+                                    <td class="py-3.5 px-4">
+                                        <a href="https://www.enap.gov.br" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">ENAP</a>
+                                    </td>
+                                    <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Concluído</span></td>
+                                </tr>
+                                <tr class="tabela-linha hover:bg-slate-50 transition">
+                                    <td class="py-3.5 px-4 font-medium">Foundations of Cybersecurity</td>
+                                    <td class="py-3.5 px-4">
+                                        <a href="https://www.coursera.org" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">Google</a>
+                                    </td>
+                                    <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Concluído</span></td>
+                                </tr>
+                                <tr class="tabela-linha hover:bg-slate-50 transition">
+                                    <td class="py-3.5 px-4 font-medium">Manage Security Risks</td>
+                                    <td class="py-3.5 px-4">
+                                        <a href="https://www.coursera.org" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">Google</a>
+                                    </td>
+                                    <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Concluído</span></td>
+                                </tr>
+                                <tr class="tabela-linha hover:bg-slate-50 transition">
+                                    <td class="py-3.5 px-4 font-medium">Connect and Protect: Networks and Network Security</td>
+                                    <td class="py-3.5 px-4">
+                                        <a href="https://www.coursera.org" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">Google</a>
+                                    </td>
+                                    <td class="py-3.5 px-4">
+                                        Concluído em 22/09/2026
+                                        (<a href="https://coursera.org/verify/61W2IF4YBRM6" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">verificar certificado</a>)
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Contato e Formulário de Contato -->
+                <div class="cartao bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <h3 class="text-xl font-bold mb-4">Contato</h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+                        <div class="sub-cartao p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm">
+                            <span class="block text-xs font-semibold uppercase text-slate-500">Cidade</span>
+                            <span class="font-medium">Belém/PA</span>
+                        </div>
+                        <div class="sub-cartao p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm">
+                            <span class="block text-xs font-semibold uppercase text-slate-500">Telefone</span>
+                            <span class="font-medium">(91) 98592-2622</span>
+                        </div>
+                        <div class="sub-cartao p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm">
+                            <span class="block text-xs font-semibold uppercase text-slate-500">E-mail</span>
+                            <a href="mailto:luismiguelfrasao@gmail.com" class="font-medium text-indigo-600 hover:underline break-all">luismiguelfrasao@gmail.com</a>
+                        </div>
+                        <div class="sub-cartao p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm">
+                            <span class="block text-xs font-semibold uppercase text-slate-500">Disponibilidade</span>
+                            <span class="font-medium">Estágio — Turno da Manhã</span>
+                        </div>
+                    </div>
+
+                    <form id="form-contato" novalidate class="space-y-4 max-w-2xl">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="contato-nome" class="block text-sm font-medium mb-1">Nome:</label>
+                                <input
+                                    type="text"
+                                    id="contato-nome"
+                                    name="nome"
+                                    placeholder="Informe o nome completo"
+                                    class="campo-input w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                                >
+                                <p id="erro-contato-nome" class="mensagem-erro hidden"></p>
+                            </div>
+                            <div>
+                                <label for="contato-email" class="block text-sm font-medium mb-1">E-mail:</label>
+                                <input
+                                    type="email"
+                                    id="contato-email"
+                                    name="email"
+                                    placeholder="exemplo@email.com"
+                                    class="campo-input w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                                >
+                                <p id="erro-contato-email" class="mensagem-erro hidden"></p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                            <div>
+                                <label for="contato-telefone" class="block text-sm font-medium mb-1">Telefone:</label>
+                                <input
+                                    type="tel"
+                                    id="contato-telefone"
+                                    name="telefone"
+                                    placeholder="(00) 00000-0000"
+                                    class="campo-input w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                                >
+                            </div>
+                            <div>
+                                <span class="block text-sm font-medium mb-1.5">Você é recrutador(a)?</span>
+                                <div class="flex items-center gap-5 text-sm">
+                                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                                        <input type="radio" name="recrutador" value="sim" checked class="text-indigo-600 focus:ring-indigo-500">
+                                        <span>Sim</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                                        <input type="radio" name="recrutador" value="nao" class="text-indigo-600 focus:ring-indigo-500">
+                                        <span>Não</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="contato-mensagem" class="block text-sm font-medium mb-1">Mensagem:</label>
+                            <textarea
+                                id="contato-mensagem"
+                                name="mensagem"
+                                rows="4"
+                                maxlength="500"
+                                placeholder="Escreva sua mensagem"
+                                class="campo-input w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                            ></textarea>
+                            <p id="erro-contato-mensagem" class="mensagem-erro hidden"></p>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition active:scale-95"
+                        >
+                            Enviar
+                        </button>
+
+                        <div id="sucesso-contato" class="hidden p-3 rounded-xl bg-emerald-100 text-emerald-800 text-sm font-medium"></div>
+                    </form>
+                </div>
+            </div>
         </section>
 
-        <section id="experiencia">
-            <h2><img src="experiencia.png" alt=" experiência profissional" width="30" height="30"> Experiência Profissional</h2>
-            <p>Ainda não possuo experiência profissional formal na área e busco uma oportunidade de estágio para aplicar o que aprendo na graduação e nos cursos complementares.</p>
-            <p><a href="experiencia.html">Veja as experiências profissionais em detalhes</a></p>
-        </section>
+        <!-- ================================================================= -->
+        <!-- ABA 3: PRÓXIMO SEMESTRE (ESTADO VAZIO: AINDA NÃO INICIADO)        -->
+        <!-- ================================================================= -->
+        <section id="aba-proximo" class="aba-conteudo hidden">
+            <div class="cartao bg-white border border-slate-200 rounded-3xl p-8 sm:p-16 shadow-sm text-center max-w-2xl mx-auto my-6">
+                <!-- Ícone SVG minimalista -->
+                <div class="w-20 h-20 rounded-3xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-6 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+                    </svg>
+                </div>
 
-        <section id="contato">
-            <h2><img src="img/icone-contato.png" alt="Ícone de contato" width="30" height="30"> Contato</h2>
-            <ul>
-                <li>Cidade: Belém/PA</li>
-                <li>Telefone: (91) 98592-2622</li>
-                <li>E-mail: <a href="mailto:luismiguelfrasao@gmail.com">luismiguelfrasao@gmail.com</a></li>
-                <li>Disponibilidade para estágio no turno da manhã</li>
-            </ul>
-            <p><a href="contato.html">Clique aqui para entrar em contato</a></p>
+                <span class="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-amber-100 text-amber-800 mb-3">
+                    Próximo Semestre
+                </span>
+
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                    Ainda não iniciado
+                </h2>
+
+                <p class="texto-secundario text-slate-600 text-base leading-relaxed mb-8">
+                    Os novos exercícios, projetos e trabalhos acadêmicos serão adicionados neste espaço assim que o próximo semestre começar.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button
+                        type="button"
+                        onclick="abrirAba('inicio')"
+                        class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm shadow-sm transition active:scale-95"
+                    >
+                        Voltar ao Início
+                    </button>
+                    <button
+                        type="button"
+                        onclick="abrirAba('semestre1')"
+                        class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition active:scale-95"
+                    >
+                        Ver trabalhos do 1º Semestre
+                    </button>
+                </div>
+            </div>
         </section>
 
     </main>
 
-    <footer>
+    <!-- RODAPÉ -->
+    <footer class="border-t border-slate-200 py-6 text-center text-sm texto-secundario text-slate-500 mt-auto">
         <p>&copy; 2026 Luis Miguel Frasão</p>
     </footer>
 
+    <!-- ===================================================================== -->
+    <!-- CÓDIGO JAVASCRIPT — CONTROLE DE ABAS + EXERCÍCIOS 1 AO 5              -->
+    <!-- ===================================================================== -->
+    <script>
+        /* =====================================================================
+           SISTEMA DE ABAS (INÍCIO, 1º SEMESTRE E PRÓXIMO SEMESTRE)
+           ===================================================================== */
+        function abrirAba(nomeAba) {
+            const abas = ['inicio', 'semestre1', 'proximo'];
+
+            abas.forEach(function (aba) {
+                const secao = document.getElementById('aba-' + aba);
+                const botao = document.getElementById('tab-btn-' + aba);
+
+                if (aba === nomeAba) {
+                    secao.classList.remove('hidden');
+                    botao.setAttribute('aria-selected', 'true');
+                    botao.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer bg-indigo-600 text-white shadow-sm';
+                } else {
+                    secao.classList.add('hidden');
+                    botao.setAttribute('aria-selected', 'false');
+                    botao.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100';
+                }
+            });
+
+            // Rola suavemente para o topo ao trocar de aba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+
+        /* =====================================================================
+           EXERCÍCIO 1: Somar dois números (window.prompt, parseInt, window.alert)
+           ===================================================================== */
+        function executarExercicio1() {
+            try {
+                const entrada1 = window.prompt('Exercício 1 — Informe o primeiro número inteiro:');
+                if (entrada1 === null) return;
+
+                const entrada2 = window.prompt('Exercício 1 — Informe o segundo número inteiro:');
+                if (entrada2 === null) return;
+
+                const num1 = parseInt(entrada1, 10);
+                const num2 = parseInt(entrada2, 10);
+
+                if (isNaN(num1) || isNaN(num2)) {
+                    window.alert('Por favor, informe apenas números inteiros válidos.');
+                    return;
+                }
+
+                const soma = num1 + num2;
+                window.alert(`Resultado da soma: ${num1} + ${num2} = ${soma}`);
+
+                const display = document.getElementById('resultado-ex1');
+                display.textContent = `Último resultado: ${num1} + ${num2} = ${soma}`;
+                display.classList.remove('hidden');
+            } catch (erro) {
+                console.error('Erro no Exercício 1:', erro);
+            }
+        }
+
+        document.getElementById('btn-exercicio-1').addEventListener('click', executarExercicio1);
+
+
+        /* =====================================================================
+           EXERCÍCIO 2: Somar vários números usando Array até digitar 's'
+           ===================================================================== */
+        function executarExercicio2() {
+            try {
+                const valores = []; // Array para armazenar os números digitados
+
+                while (true) {
+                    const entrada = window.prompt("Exercício 2 — Digite um número inteiro ou a letra 's' para parar:");
+
+                    if (entrada === null || entrada.trim().toLowerCase() === 's') {
+                        break;
+                    }
+
+                    const numero = parseInt(entrada, 10);
+                    if (!isNaN(numero)) {
+                        valores.push(numero);
+                    } else {
+                        window.alert("Valor inválido! Digite um número inteiro ou 's' para encerrar.");
+                    }
+                }
+
+                let somaTotal = 0;
+                for (let i = 0; i < valores.length; i++) {
+                    somaTotal += valores[i];
+                }
+
+                window.alert(`Números armazenados no Array: [${valores.join(', ')}]\nSoma total: ${somaTotal}`);
+
+                const display = document.getElementById('resultado-ex2');
+                display.innerHTML = `<strong>Array:</strong> [${valores.join(', ')}]<br><strong>Soma total:</strong> ${somaTotal}`;
+                display.classList.remove('hidden');
+            } catch (erro) {
+                console.error('Erro no Exercício 2:', erro);
+            }
+        }
+
+        document.getElementById('btn-exercicio-2').addEventListener('click', executarExercicio2);
+
+
+        /* =====================================================================
+           EXERCÍCIO 3: Alterar <h1>Meu título</h1> e Cor de Fundo da Página
+           ===================================================================== */
+        const tituloEx3 = document.getElementById('titulo-ex3');
+        const btnAlterarTitulo = document.getElementById('btn-alterar-titulo');
+        const btnAlterarFundo = document.getElementById('btn-alterar-fundo');
+        const badgeTemaAtual = document.getElementById('badge-tema-atual');
+
+        let tituloAlterado = false;
+        btnAlterarTitulo.addEventListener('click', function () {
+            if (!tituloAlterado) {
+                tituloEx3.textContent = 'Título alterado com JavaScript!';
+            } else {
+                tituloEx3.textContent = 'Meu título';
+            }
+            tituloAlterado = !tituloAlterado;
+        });
+
+        const paletasFundo = [
+            { nome: 'Claro Padrão', cor: '#f8fafc', escuro: false },
+            { nome: 'Azul Suave', cor: '#eff6ff', escuro: false },
+            { nome: 'Verde Suave', cor: '#ecfdf5', escuro: false },
+            { nome: 'Modo Escuro', cor: '#0f172a', escuro: true }
+        ];
+        let indicePaleta = 0;
+
+        btnAlterarFundo.addEventListener('click', function () {
+            indicePaleta = (indicePaleta + 1) % paletasFundo.length;
+            const paleta = paletasFundo[indicePaleta];
+
+            document.body.style.backgroundColor = paleta.cor;
+            if (paleta.escuro) {
+                document.body.classList.add('tema-escuro');
+            } else {
+                document.body.classList.remove('tema-escuro');
+            }
+
+            badgeTemaAtual.textContent = `Fundo atual: ${paleta.nome}`;
+        });
+
+
+        /* =====================================================================
+           EXERCÍCIO 4: Lista Dinâmica de Palavras-chave com Botão "X"
+           ===================================================================== */
+        const inputPalavraChave = document.getElementById('input-palavra-chave');
+        const btnAdicionarPalavra = document.getElementById('btn-adicionar-palavra');
+        const listaPalavrasChave = document.getElementById('lista-palavras-chave');
+
+        function criarItemLista(palavra) {
+            const li = document.createElement('li');
+            li.className = 'sub-cartao flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm';
+
+            const span = document.createElement('span');
+            span.textContent = palavra;
+            span.className = 'font-medium';
+
+            const btnX = document.createElement('button');
+            btnX.type = 'button';
+            btnX.textContent = 'X';
+            btnX.title = 'Remover palavra';
+            btnX.className = 'w-7 h-7 flex items-center justify-center rounded-lg bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white font-bold text-xs transition cursor-pointer';
+
+            btnX.addEventListener('click', function () {
+                li.remove();
+            });
+
+            li.appendChild(span);
+            li.appendChild(btnX);
+            listaPalavrasChave.appendChild(li);
+        }
+
+        function adicionarPalavra() {
+            const texto = inputPalavraChave.value.trim();
+            if (texto !== '') {
+                criarItemLista(texto);
+                inputPalavraChave.value = '';
+                inputPalavraChave.focus();
+            }
+        }
+
+        btnAdicionarPalavra.addEventListener('click', adicionarPalavra);
+        inputPalavraChave.addEventListener('keydown', function (evento) {
+            if (evento.key === 'Enter') {
+                evento.preventDefault();
+                adicionarPalavra();
+            }
+        });
+
+
+        /* =====================================================================
+           EXERCÍCIO 5: Validação de Formulários em JS (Borda e Mensagem Vermelhas)
+           ===================================================================== */
+        function validarCampoVazio(campo, elementoErro, nomeCampo) {
+            if (campo.value.trim() === '') {
+                campo.classList.add('campo-erro');
+                campo.style.borderColor = 'red';
+                elementoErro.textContent = `O campo ${nomeCampo} deve ser preenchido.`;
+                elementoErro.classList.remove('hidden');
+                return false;
+            } else {
+                campo.classList.remove('campo-erro');
+                campo.style.borderColor = '';
+                elementoErro.textContent = '';
+                elementoErro.classList.add('hidden');
+                return true;
+            }
+        }
+
+        // Validação do Formulário de Login (Exercício 5)
+        const formLogin = document.getElementById('form-login');
+        formLogin.addEventListener('submit', function (evento) {
+            evento.preventDefault();
+
+            const email = document.getElementById('login-email');
+            const erroEmail = document.getElementById('erro-login-email');
+            const senha = document.getElementById('login-senha');
+            const erroSenha = document.getElementById('erro-login-senha');
+            const sucesso = document.getElementById('sucesso-login');
+
+            const emailOk = validarCampoVazio(email, erroEmail, 'E-mail');
+            const senhaOk = validarCampoVazio(senha, erroSenha, 'Senha');
+
+            if (emailOk && senhaOk) {
+                sucesso.textContent = `Login validado com sucesso para ${email.value.trim()}!`;
+                sucesso.classList.remove('hidden');
+                formLogin.reset();
+            } else {
+                sucesso.classList.add('hidden');
+            }
+        });
+
+        // Validação do Formulário de Contato (Currículo)
+        const formContato = document.getElementById('form-contato');
+        formContato.addEventListener('submit', function (evento) {
+            evento.preventDefault();
+
+            const nome = document.getElementById('contato-nome');
+            const erroNome = document.getElementById('erro-contato-nome');
+            const email = document.getElementById('contato-email');
+            const erroEmail = document.getElementById('erro-contato-email');
+            const mensagem = document.getElementById('contato-mensagem');
+            const erroMensagem = document.getElementById('erro-contato-mensagem');
+            const sucesso = document.getElementById('sucesso-contato');
+
+            const nomeOk = validarCampoVazio(nome, erroNome, 'Nome');
+            const emailOk = validarCampoVazio(email, erroEmail, 'E-mail');
+            const mensagemOk = validarCampoVazio(mensagem, erroMensagem, 'Mensagem');
+
+            if (nomeOk && emailOk && mensagemOk) {
+                sucesso.textContent = `Obrigado, ${nome.value.trim()}! Sua mensagem foi enviada com sucesso.`;
+                sucesso.classList.remove('hidden');
+                formContato.reset();
+            } else {
+                sucesso.classList.add('hidden');
+            }
+        });
+    </script>
 </body>
 </html>
-
-
